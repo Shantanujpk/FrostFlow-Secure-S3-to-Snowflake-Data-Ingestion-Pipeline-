@@ -1,0 +1,101 @@
+customer_id,first_name,last_name,email,phone,signup_ts,city,state,country,age,gender,plan,is_active,lifetime_value
+1,Christopher,Boyd,christopher.boyd@example.com,+1-105-892-4718x00665,06/02/2023 08:00,Timothyport,KS,USA,19,F,FREE,0,51.25
+2,Luis,Whitaker,luis.whitaker@example.com,064.886.3022x5334,04/30/2023 00:30,West Joelville,AL,USA,55,F,FREE,0,116.33
+3,Samantha,Foster,samantha.foster@example.com,(345)645-4232x4258,02/06/2023 13:30,North Kimberly,NC,USA,53,M,BASIC,1,2097.6
+4,Jason,Fuller,jason.fuller@example.com,(594)868-8095x4575,09/05/2024 15:30,North Amy,IA,USA,55,F,PRO,0,4029.1
+5,Christopher,Campbell,christopher.campbell@example.com,463.926.9014,07/31/2024 08:00,Kennethmouth,IA,USA,39,F,FREE,1,168.3
+6,Angelica,Harding,angelica.harding@example.com,001-209-901-0134x86818,05/07/2023 23:00,Johnsonberg,OR,USA,42,M,BASIC,1,1322.6
+7,Ricardo,Quinn,ricardo.quinn@example.com,001-945-300-9695x41728,03/01/2023 15:30,Brownshire,CO,USA,64,F,BASIC,1,1892.67
+8,April,Bryant,april.bryant@example.com,+1-019-923-2171,02/05/2024 14:30,North Ronaldhaven,IN,USA,71,F,BASIC,1,229.12
+9,Michael,Miller,michael.miller@example.com,+1-486-969-6153x138,11/08/2023 11:30,West Robertview,MA,USA,67,F,PRO,1,4332.42
+10,Colleen,Clark,colleen.clark@example.com,526.788.1228x27891,06/03/2024 07:30,East Ericton,CO,USA,35,F,BASIC,1,1850.9
+11,Brandon,Jimenez,brandon.jimenez@example.com,3699558098,10/14/2023 09:00,Ericside,LA,USA,60,F,BASIC,1,357.01
+12,Christopher,Owens,christopher.owens@example.com,(191)045-1238,08/22/2023 23:30,Lewisview,MI,USA,52,M,FREE,1,494.76
+13,Amanda,Duffy,amanda.duffy@example.com,001-817-383-9791x84495,10/28/2023 04:00,Reginachester,VA,USA,61,F,PRO,1,1145.24
+14,Martha,Glover,martha.glover@example.com,262.973.9369,02/14/2023 03:30,Brianberg,CA,USA,69,F,BASIC,0,4565.68
+15,Malik,Lee,malik.lee@example.com,876-283-6887x2029,03/05/2024 23:00,Leeville,NH,USA,31,F,BASIC,1,2294.26
+16,Leah,Pratt,leah.pratt@example.com,6748154869,12/28/2023 23:30,Phillipburgh,GA,USA,26,M,BASIC,1,3735.07
+17,Keith,Campbell,keith.campbell@example.com,001-189-285-0686x952,08/08/2024 06:30,Duarteview,OR,USA,75,F,BASIC,1,691.66
+18,Jacqueline,Ritter,jacqueline.ritter@example.com,530-127-5185x775,11/05/2024 03:30,North Benjamin,OK,USA,23,M,PRO,0,799.91
+19,Brian,Lawrence,brian.lawrence@example.com,+1-042-739-8170,07/30/2024 17:00,Bartlettburgh,KS,USA,56,M,BASIC,1,2340.25
+20,Logan,Moore,logan.moore@example.com,(769)726-4206x42107,12/10/2023 14:00,Fieldsfort,AK,USA,53,M,BASIC,0,4423.94
+21,Cody,Weaver,cody.weaver@example.com,(847)613-7813x743,12/31/2023 15:00,Fordton,IA,USA,67,F,FREE,1,226.86
+22,Gail,Gardner,gail.gardner@example.com,001-499-555-3806,12/26/2023 22:30,West Erica,NE,USA,50,M,BASIC,0,3126.5
+23,Cassandra,Morales,cassandra.morales@example.com,231-886-5209x6905,11/24/2024 11:00,Lake Emma,NH,USA,56,M,FREE,1,269.69
+24,Grace,Jones,grace.jones@example.com,487.985.2451x852,01/02/2023 02:30,Andrewmouth,OK,USA,56,F,BASIC,0,1814.9
+25,Valerie,Winters,valerie.winters@example.com,946.516.3430x2636,02/25/2024 04:30,South Benjamin,ID,USA,33,M,FREE,1,39.38
+26,William,Taylor,william.taylor@example.com,(791)061-1642x216,10/25/2024 20:30,East Michael,KS,USA,70,M,PRO,1,628.8
+27,Patricia,Wright,patricia.wright@example.com,001-986-138-7927,10/11/2024 06:00,Taylormouth,AR,USA,53,M,FREE,1,211.57
+28,Carrie,Hunter,carrie.hunter@example.com,001-664-343-2825x9782,10/17/2023 12:00,Gibsonview,FL,USA,52,M,BASIC,1,3358.43
+29,Peggy,Powers,peggy.powers@example.com,+1-822-780-9282x1506,05/25/2024 04:00,New Drewbury,NE,USA,46,F,FREE,0,169.04
+30,Sonya,Macias,sonya.macias@example.com,6615178628,11/11/2023 12:00,Whiteport,AL,USA,55,M,FREE,1,29.44
+31,Carolyn,Carr,carolyn.carr@example.com,634.033.6425x82796,04/03/2023 08:30,Watsontown,NE,USA,75,M,PRO,0,1190.02
+32,Brandi,Marshall,brandi.marshall@example.com,(933)461-5348,10/25/2024 02:00,Lynnland,CA,USA,31,M,BASIC,1,2881.06
+33,Amanda,Gomez,amanda.gomez@example.com,423-081-0891,11/29/2023 02:30,Mezahaven,NH,USA,68,F,PRO,0,484.65
+34,Luis,Green,luis.green@example.com,+1-530-123-5233x750,08/11/2024 20:30,New Katherinebury,MD,USA,40,F,BASIC,1,270.86
+35,Michael,Edwards,michael.edwards@example.com,+1-302-341-7827,05/15/2023 16:30,Yvonneshire,NM,USA,21,F,BASIC,1,546.35
+36,Lisa,Martin,lisa.martin@example.com,2938053089,09/19/2023 22:00,Lake Elizabeth,IL,USA,30,F,FREE,0,231.31
+37,Antonio,Solis,antonio.solis@example.com,563-466-9603,04/14/2023 06:00,Christyhaven,DE,USA,46,M,FREE,1,418.01
+38,John,Mitchell,john.mitchell@example.com,070-168-7535x10960,05/08/2023 16:00,Bryantshire,MA,USA,66,M,FREE,1,106.87
+39,Ann,Greene,ann.greene@example.com,+1-663-973-2129x59643,07/01/2024 21:00,New Jessica,MN,USA,75,M,FREE,0,195.21
+40,Scott,Le,scott.le@example.com,001-979-823-2505,09/13/2024 13:30,Michellebury,RI,USA,36,F,BASIC,1,3916.81
+41,Brittany,Calhoun,brittany.calhoun@example.com,001-993-332-5145x16086,10/26/2024 19:00,Port Johnfort,ME,USA,27,M,FREE,1,289.59
+42,Michelle,Burnett,michelle.burnett@example.com,277.501.5134x74159,03/25/2023 13:00,Lake Chadshire,CO,USA,65,F,FREE,1,251.43
+43,Brian,Roberts,brian.roberts@example.com,(646)804-6435,08/04/2023 06:30,West Jamesstad,AR,USA,21,M,PRO,0,339.8
+44,Chad,Sanchez,chad.sanchez@example.com,800-313-9563,11/18/2023 11:00,Micheleberg,UT,USA,43,M,PRO,1,2894.6
+45,Christine,Jefferson,christine.jefferson@example.com,760-704-3850,02/24/2023 14:00,Williamston,NM,USA,57,M,BASIC,1,2613.91
+46,Kyle,Larson,kyle.larson@example.com,575.447.1628,12/23/2023 08:30,Fernandezbury,AZ,USA,31,F,FREE,1,335.85
+47,Brian,Scott,brian.scott@example.com,707.512.2518,02/14/2024 22:00,Oliviaview,MT,USA,47,F,PRO,1,46.58
+48,Erin,Baker,erin.baker@example.com,001-702-044-6959x9802,05/17/2023 20:00,Holmesberg,AK,USA,22,M,BASIC,0,1745.04
+49,Pamela,Johnson,pamela.johnson@example.com,314.238.2585x0218,04/05/2023 06:00,Melanieport,MO,USA,74,M,BASIC,0,4168.72
+50,Matthew,Rodriguez,matthew.rodriguez@example.com,944-427-1460x051,02/18/2024 08:30,Gonzalesmouth,MT,USA,57,M,BASIC,1,4658.78
+51,Andrea,Allen,andrea.allen@example.com,+1-601-260-6457x5735,05/22/2023 18:00,North Catherineton,NE,USA,74,M,FREE,1,371.21
+52,Jeffrey,Walls,jeffrey.walls@example.com,243-819-7516x220,08/01/2023 13:30,Lake Rachelfort,CA,USA,35,F,BASIC,1,1017.99
+53,Laura,Roberts,laura.roberts@example.com,001-488-618-2940,12/27/2023 18:00,West Sierraborough,IN,USA,50,F,FREE,1,25.4
+54,Paige,Hatfield,paige.hatfield@example.com,001-047-172-5106x164,08/01/2024 15:30,New Dylan,WI,USA,71,F,FREE,1,65.41
+55,Jon,Salas,jon.salas@example.com,001-041-299-6317x719,12/24/2023 23:30,North Danielton,MI,USA,28,F,BASIC,1,48.35
+56,Gina,Johnson,gina.johnson@example.com,9277373149,04/14/2023 01:30,South Caseyview,IL,USA,74,M,BASIC,1,2912.55
+57,Gregory,Harrington,gregory.harrington@example.com,001-407-923-0468x092,07/22/2023 12:30,Rossshire,WY,USA,45,M,FREE,1,466.54
+58,Curtis,Morrow,curtis.morrow@example.com,183.085.3461x25052,02/24/2023 19:00,Richardsbury,MS,USA,75,F,FREE,0,51.4
+59,Misty,Anderson,misty.anderson@example.com,+1-061-316-6105x254,07/09/2024 04:00,North Raymond,CT,USA,57,M,PRO,0,812.51
+60,Jackson,Lopez,jackson.lopez@example.com,4443317000,08/31/2023 01:30,Paulview,OR,USA,74,F,FREE,1,166.09
+61,Ryan,Rodriguez,ryan.rodriguez@example.com,6313013011,07/16/2024 11:00,North Dennisbury,KY,USA,69,M,FREE,1,54.05
+62,Courtney,Mcpherson,courtney.mcpherson@example.com,397.962.7663,02/23/2023 04:30,Port Julieshire,TN,USA,72,F,FREE,1,230.15
+63,Chase,Woods,chase.woods@example.com,(892)115-8621x06469,02/22/2024 00:00,Kevinfurt,NH,USA,70,M,FREE,1,199.23
+64,Laura,Dillon,laura.dillon@example.com,612.217.4830x3059,01/16/2024 17:00,Riggston,OH,USA,73,M,PRO,1,3207.41
+65,Gregory,Woods,gregory.woods@example.com,+1-454-007-8463x567,06/30/2024 00:30,Velasquezburgh,GA,USA,61,F,PRO,0,4852.0
+66,Justin,Harris,justin.harris@example.com,2445209452,09/02/2023 03:00,East Daniel,SD,USA,55,F,FREE,1,172.84
+67,Ronald,Ortega,ronald.ortega@example.com,001-644-662-0732x299,03/04/2024 14:30,North Robert,MO,USA,45,M,BASIC,1,1273.61
+68,Jonathan,Gallagher,jonathan.gallagher@example.com,(438)187-9693x56935,08/18/2024 16:30,Bennettfurt,AL,USA,18,M,BASIC,0,3321.19
+69,Shelby,Jones,shelby.jones@example.com,9493679190,03/27/2024 03:30,Lake Joanhaven,GA,USA,57,F,BASIC,0,4500.23
+70,Matthew,Wilson,matthew.wilson@example.com,(646)098-7828x51863,11/23/2024 17:00,Leblanchaven,MS,USA,37,F,FREE,1,277.21
+71,Larry,Ward,larry.ward@example.com,372.192.3391,09/20/2023 06:00,Sotoport,OK,USA,44,F,BASIC,1,3077.57
+72,Christine,Roberts,christine.roberts@example.com,+1-283-930-3402x622,02/16/2024 05:30,Lake Erichaven,CA,USA,43,M,FREE,0,392.88
+73,Devon,Larsen,devon.larsen@example.com,646.481.0841x634,03/16/2024 07:00,West Andrewland,WA,USA,47,F,BASIC,0,2365.93
+74,Megan,Barr,megan.barr@example.com,(815)242-9648x215,08/21/2023 00:00,Anthonyland,SD,USA,60,M,FREE,1,309.63
+75,Benjamin,Higgins,benjamin.higgins@example.com,3838544915,05/08/2023 20:00,South Jasonville,NE,USA,70,M,BASIC,0,995.65
+76,Jessica,Stark,jessica.stark@example.com,(718)935-3760x7968,02/03/2023 16:00,New Morgantown,IN,USA,20,M,PRO,1,3842.45
+77,Whitney,Meyer,whitney.meyer@example.com,001-950-019-2359x430,09/14/2024 03:00,Lake Sylvialand,WV,USA,44,M,BASIC,1,1998.26
+78,Paula,Landry,paula.landry@example.com,1675492707,07/21/2023 19:30,Kimberlyshire,UT,USA,59,M,PRO,1,4427.33
+79,Melissa,Dean,melissa.dean@example.com,026.341.5472x6079,08/03/2024 19:00,Davisland,FL,USA,32,M,PRO,1,2322.75
+80,Nathan,Smith,nathan.smith@example.com,(168)799-4653,12/07/2023 13:30,South Tonya,MS,USA,72,M,BASIC,1,3337.89
+81,Annette,Walters,annette.walters@example.com,001-727-821-6383,03/09/2024 13:00,East Aaron,ID,USA,66,F,BASIC,1,2523.89
+82,Nancy,Smith,nancy.smith@example.com,001-480-583-4508,09/01/2024 03:30,Georgeberg,MD,USA,75,M,BASIC,1,1295.96
+83,Michael,Jackson,michael.jackson@example.com,001-563-973-6579x9466,12/04/2023 21:30,West Anthonyton,SC,USA,71,F,PRO,1,3133.74
+84,Michelle,Jones,michelle.jones@example.com,4933541596,01/11/2024 06:00,Reginatown,CO,USA,46,M,BASIC,0,1679.24
+85,Andrea,Guerra,andrea.guerra@example.com,001-296-897-5325x905,04/21/2023 08:00,Powellstad,ME,USA,26,M,FREE,1,353.21
+86,Mathew,Adams,mathew.adams@example.com,001-698-844-7315x6769,03/30/2023 00:30,North Kathleen,IN,USA,44,F,FREE,1,31.13
+87,Kyle,Fowler,kyle.fowler@example.com,097-798-6872x7686,07/27/2024 23:00,Billymouth,AZ,USA,42,M,PRO,1,1901.91
+88,Andrew,Johnson,andrew.johnson@example.com,(420)186-0786x30671,01/09/2023 09:00,New Brittanyville,OH,USA,40,F,PRO,1,4767.15
+89,Andrea,Curry,andrea.curry@example.com,540.701.5126x4547,07/26/2024 10:00,South Jordanbury,WV,USA,52,M,BASIC,1,2428.21
+90,Vincent,Simmons,vincent.simmons@example.com,001-623-713-6607x3582,06/15/2024 06:00,Port Charles,KY,USA,39,F,BASIC,1,4597.71
+91,Heidi,Miller,heidi.miller@example.com,001-774-896-3496x24384,02/07/2023 03:30,West Nicolefort,IA,USA,43,M,FREE,1,433.43
+92,George,Davis,george.davis@example.com,564.912.2268,09/06/2023 10:30,East Jacobmouth,MD,USA,21,F,BASIC,0,1634.23
+93,Mary,Sanchez,mary.sanchez@example.com,035-668-9931,06/01/2024 23:00,East Katie,WV,USA,35,F,FREE,0,9.69
+94,Andrea,Brown,andrea.brown@example.com,964.848.8649,03/13/2023 10:30,North Courtney,MD,USA,40,M,BASIC,1,3258.77
+95,Lauren,Crawford,lauren.crawford@example.com,(868)755-2215x674,02/12/2023 16:30,Louisfort,WI,USA,33,M,PRO,1,1192.72
+96,Steven,Lam,steven.lam@example.com,001-016-218-0047,10/08/2024 21:30,Lake Rachel,KY,USA,60,M,BASIC,0,3497.32
+97,Jesse,Pitts,jesse.pitts@example.com,065-446-4085,05/18/2024 23:30,Brownview,WA,USA,28,M,PRO,0,1555.19
+98,Meredith,Harper,meredith.harper@example.com,(472)007-5368,02/05/2023 09:00,West Scottside,SC,USA,37,F,BASIC,1,379.98
+99,Chad,Richards,chad.richards@example.com,326.556.5494,11/28/2023 21:30,Peterfort,NJ,USA,24,F,PRO,1,605.28
+100,Travis,Richardson,travis.richardson@example.com,+1-518-584-0973,02/26/2023 09:30,Lyonsberg,WA,USA,40,F,BASIC,0,3237.72
