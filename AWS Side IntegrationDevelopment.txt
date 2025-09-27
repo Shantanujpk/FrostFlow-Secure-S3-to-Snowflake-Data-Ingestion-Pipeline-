@@ -1,0 +1,148 @@
+#!/usr/bin/env bash
+#===============================================================================
+# AWS SIDE — Apply trust relationship & bucket policy for the Storage Integration
+# Requires: AWS CLI configured with permissions to modify IAM role & S3 bucket.
+#
+# NOTE:
+#  - JSON cannot contain comments. The two JSON files created below are clean.
+#  - Replace the two variables below with values from:
+#      DESC INTEGRATION s3_int_customers;
+#===============================================================================
+
+# >>> Replace these with outputs from Snowflake's DESC INTEGRATION:
+SF_IAM_USER_ARN="REPLACE_WITH_STORAGE_AWS_IAM_USER_ARN"      # e.g. arn:aws:iam::123...:user/...
+SF_EXTERNAL_ID="REPLACE_WITH_STORAGE_AWS_EXTERNAL_ID"        # e.g. long-random-string
+
+# Fixed names from your environment:
+ROLE_NAME="AWSSnowFlakeStorageIntegrationRole"
+ROLE_ARN="arn:aws:iam::51754232309978:role/${ROLE_NAME}"
+BUCKET_NAME="snowflakeprojectsource"
+PREFIX="snowflakeprojectingestionfolder"
+
+#-------------------------------------------------------------------------------
+# 1) TRUST POLICY (attach Snowflake → IAM Role trust)
+#-------------------------------------------------------------------------------
+cat > trust-policy.json <<JSON
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowSnowflakeAssumeRole",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "${SF_IAM_USER_ARN}"
+      },
+      "Action": "sts:AssumeRole",
+      "Condition": {
+        "StringEquals": {
+          "sts:ExternalId": "${SF_EXTERNAL_ID}"
+        }
+      }
+    }
+  ]
+}
+JSON
+
+# Apply trust policy to the IAM role
+aws iam update-assume-role-policy \
+  --role-name "${ROLE_NAME}" \
+  --policy-document file://trust-policy.json
+
+#-------------------------------------------------------------------------------
+# 2) BUCKET POLICY (grant list on prefix + get object under prefix)
+#-------------------------------------------------------------------------------
+cat > bucket-policy.json <<JSON
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListBucketOnPrefix",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "${ROLE_ARN}"
+      },
+      "Action": ["s3:ListBucket"],
+      "Resource": "arn:aws:s3:::${BUCKET_NAME}",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "${PREFIX}/*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "GetObjectsInPrefix",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "${ROLE_ARN}"
+      },
+      "Action": ["s3:GetObject"],
+      "Resource": "arn:aws:s3:::${BUCKET_NAME}/${PREFIX}/*"
+    }
+  ]
+}
+JSON
+
+# Apply bucket policy
+aws s3api put-bucket-policy \
+  --bucket "${BUCKET_NAME}" \
+  --policy file://bucket-policy.json
+
+echo "AWS policies updated. Now return to Snowflake and run: LIST @ext_stage_customers;"
+
+
+
+// trust-policy.json (shown here for reference only; JSON itself is comment-free)
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowSnowflakeAssumeRole",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "REPLACE_WITH_STORAGE_AWS_IAM_USER_ARN"
+      },
+      "Action": "sts:AssumeRole",
+      "Condition": {
+        "StringEquals": {
+          "sts:ExternalId": "REPLACE_WITH_STORAGE_AWS_EXTERNAL_ID"
+        }
+      }
+    }
+  ]
+}
+
+
+// bucket-policy.json (reference; JSON itself is comment-free)
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListBucketOnPrefix",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::5175423092378:role/AWSSnowFlakeStorageIntegrationRole"
+      },
+      "Action": ["s3:ListBucket"],
+      "Resource": "arn:aws:s3:::snowflakeprojectsource",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "snowflakeprojectingestionfolder/*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "GetObjectsInPrefix",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::51754223309978:role/AWSSnowFlakeStorageIntegrationRole"
+      },
+      "Action": ["s3:GetObject"],
+      "Resource": "arn:aws:s3:::snowflakeprojectsource/snowflakeprojectingestionfolder/*"
+    }
+  ]
+}
+

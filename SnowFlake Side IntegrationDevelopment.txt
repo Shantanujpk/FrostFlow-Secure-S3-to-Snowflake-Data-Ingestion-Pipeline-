@@ -1,0 +1,169 @@
+/*==============================================================================
+SNOWFLAKE + S3 INGEST RUNBOOK (CUSTOMERS CSV)
+Steps:
+1) Create target table
+2) Create file format for CSV parsing
+3A) Create Stage with Access Keys (simple but less secure)
+3B) Create Storage Integration (enterprise, recommended) + Stage
+4) Load data with COPY INTO
++ Sanity checks and tips
+
+Assumptions:
+- You have a warehouse running and proper role privileges.
+- Source files live under: s3://snowflakeprojectsource/snowflakeprojectingestionfolder/
+- CSV contains a timestamp column in format MM/DD/YYYY HH24:MI
+
+Replace placeholders like <YOUR_...> before running.
+==============================================================================*/
+
+-- [0] (Optional) Set context so your objects land in the right place
+-- USE ROLE ACCOUNTADMIN;
+-- USE WAREHOUSE <YOUR_WAREHOUSE>;
+-- USE DATABASE <YOUR_DATABASE>;
+-- USE SCHEMA <YOUR_SCHEMA>;
+
+--------------------------------------------------------------------------------
+-- 1) CREATE TABLE
+--------------------------------------------------------------------------------
+/*
+WHAT: Defines the target schema (columns & types) that data will be loaded into.
+WHY: COPY INTO requires a destination table with data types that match (or can parse) the file.
+HOW: Choose types that match your CSV. TIMESTAMP_NTZ parses text timestamps without time zone.
+*/
+CREATE OR REPLACE TABLE customers (
+  customer_id      BIGINT,
+  first_name       STRING,
+  last_name        STRING,
+  email            STRING,
+  phone            STRING,
+  signup_ts        TIMESTAMP_NTZ,   -- in CSV as MM/DD/YYYY HH:MI
+  city             STRING,
+  state            STRING,
+  country          STRING,
+  age              INT,
+  gender           STRING,
+  plan             STRING,          -- FREE | BASIC | PRO
+  is_active        BOOLEAN,         -- CSV has 0/1 → BOOLEAN casts cleanly
+  lifetime_value   NUMBER(10,2)
+);
+
+--------------------------------------------------------------------------------
+-- 2) CREATE FILE FORMAT (CSV)
+--------------------------------------------------------------------------------
+/*
+WHAT: Parsing rules for Snowflake to read CSVs (delimiter, header rows, quoting, nulls, timestamp format).
+WHY: Centralizes parsing config. COPY and STAGE can reference it; if CSV format changes, you update here once.
+HOW: TIMESTAMP_FORMAT must match your CSV timestamp strings (e.g., 03/15/2024 14:30).
+*/
+CREATE OR REPLACE FILE FORMAT my_csv_format1
+  TYPE = CSV
+  FIELD_DELIMITER = ','
+  SKIP_HEADER = 1
+  FIELD_OPTIONALLY_ENCLOSED_BY = '"'
+  NULL_IF = ('', 'NULL')
+  EMPTY_FIELD_AS_NULL = TRUE
+  TRIM_SPACE = TRUE
+  TIMESTAMP_FORMAT = 'MM/DD/YYYY HH24:MI';
+
+--------------------------------------------------------------------------------
+-- 3A) STAGE WITH ACCESS KEYS (SIMPLE, BUT LESS SECURE)
+--------------------------------------------------------------------------------
+/*
+WHAT: An External Stage points to your S3 bucket/prefix and stores credentials or integration config.
+WHY: COPY reads files from @stage; this avoids hardcoding S3 URLs in every COPY.
+HOW: Here we embed AWS keys (quick for testing). For production, prefer Storage Integration (3B).
+
+ISSUE THIS SOLVES:
+- Without a stage, you'd repeat the S3 URL and file format in each COPY command.
+- BUT: Embedding access keys in SQL is risky (leakage in scripts/logs, manual rotation).
+*/
+CREATE OR REPLACE STAGE EXT_STAGE1
+  URL = 's3://snowflakeprojectsource/snowflakeprojectingestionfolder/'
+  CREDENTIALS = (
+    AWS_KEY_ID = '<YOUR_AWS_ACCESS_KEY_ID>'
+    AWS_SECRET_KEY = '<YOUR_AWS_SECRET_ACCESS_KEY>'
+  )
+  FILE_FORMAT = (FORMAT_NAME = my_csv_format1);
+
+-- Sanity check the stage can list files
+LIST @EXT_STAGE1;
+
+--------------------------------------------------------------------------------
+-- (ALT) 3B) STORAGE INTEGRATION (RECOMMENDED, NO ACCESS KEYS IN SQL)
+--------------------------------------------------------------------------------
+/*
+WHAT: A Storage Integration binds Snowflake to an AWS IAM Role via a trust relationship.
+WHY: No long-lived secrets in SQL. Centralized, least-privilege access; easy rotation via IAM.
+HOW: Create integration → capture values → configure AWS IAM trust + bucket policy → create stage using integration.
+
+ISSUE THIS SOLVES:
+- Secrets sprawl: no AWS keys in scripts or COPY commands
+- Governance: restrict allowed S3 locations in one place
+- Auditability: IAM is the source of truth for access scope
+*/
+USE ROLE ACCOUNTADMIN;
+
+CREATE OR REPLACE STORAGE INTEGRATION s3_int_customers
+  TYPE = EXTERNAL_STAGE
+  STORAGE_PROVIDER = 'S3'
+  ENABLED = TRUE
+  STORAGE_AWS_ROLE_ARN = 'arn:aws:iam::51754223309978:role/AWSSnowFlakeStorageIntegrationRole'
+  STORAGE_ALLOWED_LOCATIONS = (
+    's3://snowflakeprojectsource/sno23wflakeprojectingestionfolder/'
+  )
+  COMMENT = 'Storage integration for customers dataset (no access keys in SQL)';
+
+-- Copy the two values below; you'll need them in the AWS IAM role trust policy:
+DESC INTEGRATION s3_int_customers;
+--  - STORAGE_AWS_IAM_USER_ARN  (Snowflake AWS principal)
+--  - STORAGE_AWS_EXTERNAL_ID   (External ID to prevent confused-deputy)
+
+-- After AWS side is set (see JSON policies below), create a stage bound to the integration:
+CREATE OR REPLACE STAGE ext_stage_customers
+  STORAGE_INTEGRATION = s3_int_customers
+  URL = 's3://snowflakeprojectsource/snowflakeprojectingestionfolder/'
+  FILE_FORMAT = (FORMAT_NAME = my_csv_format1)
+  COMMENT = 'External stage via Storage Integration';
+
+-- Sanity check access with the integration
+LIST @ext_stage_customers;
+
+--------------------------------------------------------------------------------
+-- 4) LOAD DATA WITH COPY INTO
+--------------------------------------------------------------------------------
+/*
+WHAT: COPY INTO reads files from the stage and inserts rows into the table.
+WHY: This is the bulk-load workhorse in Snowflake.
+HOW: Use the stage URL (@stage[/path]) and leverage the stage's FILE_FORMAT.
+
+Tips:
+- Use VALIDATION_MODE=RETURN_ERRORS to preview parsing issues without loading.
+- Use ON_ERROR='CONTINUE' while testing to skip bad rows (review via LOAD_HISTORY).
+- FORCE=TRUE forces reload of previously loaded files (for re-runs).
+*/
+
+-- (4.1) Validate first (no data loaded; shows parsing issues)
+COPY INTO customers
+FROM @ext_stage_customers
+FILE_FORMAT = (FORMAT_NAME = my_csv_format1)
+VALIDATION_MODE = RETURN_ERRORS;
+
+-- (4.2) Actual load (Storage Integration)
+COPY INTO customers
+FROM @ext_stage_customers
+FILE_FORMAT = (FORMAT_NAME = my_csv_format1)
+-- ON_ERROR = 'CONTINUE'   -- <- uncomment during testing
+-- FORCE = TRUE            -- <- uncomment to re-load same files
+;
+
+-- (4.3) Alternative: load from Access-Key stage (if you used EXT_STAGE1)
+-- COPY INTO customers
+-- FROM @EXT_STAGE1
+-- FILE_FORMAT = (FORMAT_NAME = my_csv_format1);
+
+-- Post-load checks
+SELECT COUNT(*) AS rows_loaded FROM customers;
+SELECT * FROM customers LIMIT 20;
+
+-- See load history, rejected rows, etc.
+-- SELECT * FROM TABLE(INFORMATION_SCHEMA.LOAD_HISTORY(START_TIME=>DATEADD('hour',-1,current_timestamp()))) ORDER BY START_TIME DESC;
