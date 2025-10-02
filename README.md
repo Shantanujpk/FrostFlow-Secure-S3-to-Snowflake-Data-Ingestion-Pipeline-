@@ -1,2 +1,4 @@
-I will add redeme in couple of days !!! 
- 
+Tech Stack Used:
+Snowflake
+AWS S3
+SQL
